@@ -19,7 +19,17 @@
 - Los tests chocaban con datos demo al compartir BD: se aislaron con nombres propios.
 
 ## Enlaces de CI (PR → resultado)
-Rellenados al integrar cada PR (ver `docs/estado-ejecucion.md`).
+| Spec | PR | Commit en `main` | Checks |
+|---|---|---|---|
+| 001 | [#1](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/1) | `8696fa8` | [ver checks](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/1/checks) — todos SUCCESS al integrar |
+| 002 | [#2](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/2) | `2245030` | [ver checks](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/2/checks) — todos SUCCESS al integrar |
+| 003 | [#3](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/3) | `e2d2f85` | [ver checks](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/3/checks) — todos SUCCESS al integrar |
+| 004 | [#4](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/4) | `040f9f8` | [ver checks](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/4/checks) — todos SUCCESS al integrar |
+| 005 | [#5](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/5) | `04620a4` | [ver checks](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/5/checks) — todos SUCCESS al integrar |
+| 006 | [#6](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/6) | `104cc89` | [ver checks](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/6/checks) — todos SUCCESS al integrar |
+| 007 | [#7](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/7) | `(al integrar)` | [ver checks](https://github.com/valsam2023/gimnasio-cliente-servidor/pull/7/checks) — todos SUCCESS al integrar |
+
+Pipelines en general: https://github.com/valsam2023/gimnasio-cliente-servidor/actions. Pipeline final de `main`: se consulta en esa página tras integrar la SPEC 007 (workflows «CI - ROBLE», «Seguridad - ROBLE» y «Paquete de despliegue»).
 
 ## Pendiente
 Prueba con dos equipos físicos y la grabación del video: **no realizadas** por el agente.
