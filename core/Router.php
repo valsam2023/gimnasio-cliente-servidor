@@ -96,6 +96,20 @@ class Router
                     'history' => [self::GET, null],
                 ],
             ],
+            'product' => [
+                'class' => 'ProductController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                    'edit' => [self::GET, null],
+                    'update' => [self::POST, null],
+                    'toggle' => [self::POST, null],
+                    'moveForm' => [self::GET, null],
+                    'move' => [self::POST, null],
+                    'movements' => [self::GET, null],
+                ],
+            ],
             'service' => [
                 'class' => 'ServiceController',
                 'actions' => [
