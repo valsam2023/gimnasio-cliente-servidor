@@ -3,6 +3,7 @@
 |---|---|---|
 | ci-cd / quality | composer validate, php -l, PHPCS PSR-12, PHPStan nivel 5 | hay error |
 | ci-cd / tests | PostgreSQL 16 limpio, migraciones (+idempotencia), PHPUnit, smoke HTTP | hay error |
+| ci-cd / two-nodes | nginx (cliente) → PHP (servidor) → PostgreSQL interno; `bin/test-two-nodes.sh`; 5432 no accesible | falla algún paso |
 | ci-cd / build | archivos obligatorios, sin `.env`, paquete válido | falta algo |
 | security / dependencies | `composer audit` | hay advisory |
 | security / secrets | Gitleaks (historial completo) | hay secreto |
