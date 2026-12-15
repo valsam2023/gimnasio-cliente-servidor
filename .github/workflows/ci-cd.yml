@@ -81,7 +81,7 @@ jobs:
         run: |
           php bin/create-user.php
           php -S 127.0.0.1:8080 -t public > /tmp/php-server.log 2>&1 &
-          for i in $(seq 1 20); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.5; done
+          for _ in $(seq 1 20); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.5; done
           bin/smoke-http.sh http://127.0.0.1:8080 "$ADMIN_USER" "$ADMIN_PASSWORD"
 
   build:
@@ -100,7 +100,8 @@ jobs:
             test -d "$d" || { echo "Falta directorio $d"; exit 1; }
           done
       - name: Verificar que no hay secretos de entorno versionados
-        run: "! git ls-files | grep -E '^\.env$'"
+        run: |
+          if git ls-files | grep -qx '.env'; then echo '.env versionado'; exit 1; fi
       - name: Empaquetar
         run: |
           mkdir deploy
