@@ -29,7 +29,7 @@ class RouterTest extends TestCase
 
     public function testAnonymousIsRedirectedToLogin(): void
     {
-        $r = Router::resolve('member', 'index', 'GET', null);
+        $r = Router::resolve("member", "index", "GET", null);
         $this->assertSame(302, $r['status']);
         $this->assertStringContainsString('controller=auth', $r['redirect']);
     }
@@ -48,5 +48,12 @@ class RouterTest extends TestCase
     public function testInstructorModuleIsRouted(): void
     {
         $this->assertSame(200, Router::resolve('instructor', 'index', 'GET', self::RECEPTION)['status']);
+    }
+
+    public function testServiceToggleRequiresPostAndLogin(): void
+    {
+        $this->assertSame(405, Router::resolve('service', 'toggle', 'GET', self::RECEPTION)['status']);
+        $this->assertSame(302, Router::resolve('service', 'toggle', 'POST', null)['status']);
+        $this->assertSame(200, Router::resolve('service', 'toggle', 'POST', self::RECEPTION)['status']);
     }
 }

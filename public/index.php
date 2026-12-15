@@ -11,7 +11,7 @@ Env::load();
 Auth::startSession();
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$controller = is_string($_GET['controller'] ?? null) ? $_GET['controller'] : 'member';
+$controller = is_string($_GET['controller'] ?? null) ? $_GET['controller'] : 'dashboard';
 $action = is_string($_GET['action'] ?? null) ? $_GET['action'] : 'index';
 
 $result = Router::resolve($controller, $action, $method, Auth::user());

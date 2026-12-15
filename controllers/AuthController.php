@@ -5,7 +5,7 @@ class AuthController extends Controller
     public function login(): void
     {
         if (Auth::user() !== null) {
-            $this->redirect('member', 'index');
+            $this->redirect('dashboard', 'index');
         }
         $error = null;
         require BASE_PATH . '/views/auth/login.php';
@@ -18,7 +18,7 @@ class AuthController extends Controller
         $password = (string) ($_POST['password'] ?? '');
 
         if ($username !== '' && $password !== '' && Auth::attempt(new User(), $username, $password)) {
-            $this->redirect('member', 'index');
+            $this->redirect('dashboard', 'index');
         }
         http_response_code(401);
         $error = 'Usuario o contraseña incorrectos.';

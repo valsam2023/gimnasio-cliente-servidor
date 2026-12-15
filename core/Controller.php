@@ -27,4 +27,17 @@ abstract class Controller
         $id = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         return $id === false ? null : $id;
     }
+
+    /** Texto recortado de un arreglo de entrada ('' si no existe). */
+    protected function str(array $data, string $key): string
+    {
+        $v = $data[$key] ?? '';
+        return is_string($v) ? trim($v) : '';
+    }
+
+    protected function render(string $view, array $vars = []): void
+    {
+        extract($vars, EXTR_SKIP);
+        require BASE_PATH . '/views/' . $view . '.php';
+    }
 }
