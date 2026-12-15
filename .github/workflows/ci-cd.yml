@@ -84,10 +84,36 @@ jobs:
           for _ in $(seq 1 20); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.5; done
           bin/smoke-http.sh http://127.0.0.1:8080 "$ADMIN_USER" "$ADMIN_PASSWORD"
 
+  two-nodes:
+    name: Dos nodos (nginx cliente -> PHP servidor -> PostgreSQL)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nodo servidor (PHP + PostgreSQL interno)
+        working-directory: nodos/servidor
+        run: |
+          printf 'APP_ENV=production\nDB_PASSWORD=ci-nodes-password\nSERVER_PORT=8080\nADMIN_USER=ci-admin\nADMIN_PASSWORD=ci-admin-password-123\n' > .env
+          docker compose up -d --build
+          for _ in $(seq 1 60); do curl -s -o /dev/null http://localhost:8080/ && break; sleep 2; done
+          docker compose exec -T web php bin/create-user.php
+      - name: Nodo cliente (nginx)
+        working-directory: nodos/cliente
+        run: |
+          printf 'SERVER_URL=http://host.docker.internal:8080\nCLIENT_PORT=8081\n' > .env
+          docker compose up -d
+          sleep 3
+      - name: Prueba extremo a extremo a traves del cliente
+        run: bin/test-two-nodes.sh http://localhost:8081 ci-admin ci-admin-password-123 localhost
+      - name: Registros de los contenedores si algo fallo
+        if: failure()
+        run: |
+          docker compose -f nodos/servidor/docker-compose.yml logs --tail=80
+          docker compose -f nodos/cliente/docker-compose.yml logs --tail=40
+
   build:
     name: Build y validación del paquete
     runs-on: ubuntu-latest
-    needs: [quality, tests]
+    needs: [quality, tests, two-nodes]
     steps:
       - uses: actions/checkout@v4
       - name: Verificar archivos obligatorios

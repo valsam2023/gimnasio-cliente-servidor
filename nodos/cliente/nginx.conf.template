@@ -1,0 +1,32 @@
+# NODO CLIENTE: sirve la interfaz estática (CSS, JS, imágenes) y reenvía por HTTP el resto al NODO SERVIDOR.
+server {
+    listen 80;
+    server_name _;
+    server_tokens off;
+
+    # Interfaz estática servida por este nodo.
+    location /assets/ {
+        root /usr/share/nginx/html;
+        expires 1h;
+        add_header X-Roble-Node "cliente" always;
+    }
+
+    # Peticiones dinámicas: HTTP hacia el nodo servidor (${SERVER_URL}).
+    location / {
+        proxy_pass ${SERVER_URL};
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 30s;
+        proxy_intercept_errors on;
+        error_page 502 503 504 /servidor-no-disponible.html;
+    }
+
+    location = /servidor-no-disponible.html {
+        internal;
+        root /usr/share/nginx/html;
+        add_header Retry-After 30 always;
+    }
+}

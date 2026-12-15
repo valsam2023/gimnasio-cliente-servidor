@@ -18,6 +18,7 @@ class Dashboard extends Model
             'lockers_total' => (int) $q('SELECT COUNT(*) FROM lockers'),
             'access_today' => (int) $q("SELECT COUNT(*) FROM access_logs WHERE result = 'allowed' AND entry_at::date = CURRENT_DATE"),
             'inside_now' => (int) $q("SELECT COUNT(*) FROM access_logs WHERE result = 'allowed' AND exit_at IS NULL"),
+            'low_stock' => (new Product())->lowStockCount(),
             'classes' => (int) $q('SELECT COUNT(*) FROM classes'),
         ];
         $stats['revenue_series'] = $this->db->query(

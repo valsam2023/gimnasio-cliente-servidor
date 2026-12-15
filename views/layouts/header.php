@@ -12,7 +12,7 @@ $pageTitle = $pageTitle ?? 'ROBLE';
     <script src="/assets/js/theme.js"></script>
     <link rel="stylesheet" href="/assets/css/roble.css">
 </head>
-<body class="<?php echo $user ? 'app' : 'public'; ?>">
+<body class="<?php echo $user ? 'app' : 'public'; ?> <?php echo e($bodyClass ?? ''); ?>">
 <a class="skip-link" href="#main">Saltar al contenido</a>
 <header class="topbar">
     <?php if ($user) : ?>
@@ -27,6 +27,9 @@ $pageTitle = $pageTitle ?? 'ROBLE';
         <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="i-auto" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
+    <?php if (!$user) : ?>
+        <a class="btn btn-secondary btn-sm" href="/index.php?controller=auth&amp;action=login">Ingresar</a>
+    <?php endif; ?>
     <?php if ($user) : ?>
         <form method="POST" action="/index.php?controller=auth&amp;action=logout" class="inline-form">
             <?php echo Csrf::field(); ?>

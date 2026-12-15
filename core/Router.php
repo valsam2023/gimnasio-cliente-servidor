@@ -30,6 +30,7 @@ class Router
                     'logout' => [self::POST, null],
                 ],
             ],
+            'home' => ['class' => 'HomeController', 'public' => true, 'actions' => ['index' => [self::GET, null]]],
             'dashboard' => ['class' => 'DashboardController', 'actions' => ['index' => [self::GET, null]]],
             'member' => ['class' => 'MemberController', 'actions' => $crud],
             'locker' => [
@@ -94,6 +95,20 @@ class Router
                     'checkIn' => [self::POST, null],
                     'checkOut' => [self::POST, null],
                     'history' => [self::GET, null],
+                ],
+            ],
+            'product' => [
+                'class' => 'ProductController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                    'edit' => [self::GET, null],
+                    'update' => [self::POST, null],
+                    'toggle' => [self::POST, null],
+                    'moveForm' => [self::GET, null],
+                    'move' => [self::POST, null],
+                    'movements' => [self::GET, null],
                 ],
             ],
             'service' => [

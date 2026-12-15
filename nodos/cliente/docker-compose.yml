@@ -1,0 +1,15 @@
+# NODO CLIENTE: nginx. Ejecutar desde nodos/cliente/ con SERVER_URL=http://IP_DEL_SERVIDOR:8080 (ver .env.example).
+# No contiene credenciales ni acceso a PostgreSQL.
+services:
+  cliente:
+    image: nginx:1.27-alpine
+    environment:
+      SERVER_URL: ${SERVER_URL:?define SERVER_URL en .env, p. ej. http://192.168.1.20:8080}
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./servidor-no-disponible.html:/usr/share/nginx/html/servidor-no-disponible.html:ro
+      - ../../public/assets:/usr/share/nginx/html/assets:ro
+    ports:
+      - "${CLIENT_PORT:-8081}:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
