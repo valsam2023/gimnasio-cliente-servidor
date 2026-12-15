@@ -28,6 +28,12 @@ abstract class Controller
         return $id === false ? null : $id;
     }
 
+    /** Mensaje de un solo uso mostrado en la siguiente página. */
+    protected function flash(string $type, string $message): void
+    {
+        $_SESSION['flash'] = ['type' => $type, 'message' => $message];
+    }
+
     /** Texto recortado de un arreglo de entrada ('' si no existe). */
     protected function str(array $data, string $key): string
     {
