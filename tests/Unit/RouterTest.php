@@ -56,4 +56,12 @@ class RouterTest extends TestCase
         $this->assertSame(302, Router::resolve('service', 'toggle', 'POST', null)['status']);
         $this->assertSame(200, Router::resolve('service', 'toggle', 'POST', self::RECEPTION)['status']);
     }
+
+    public function testLockerActionsRequirePost(): void
+    {
+        foreach (['assign', 'release'] as $a) {
+            $this->assertSame(405, Router::resolve('locker', $a, 'GET', self::RECEPTION)['status']);
+        }
+        $this->assertSame(200, Router::resolve('locker', 'assignForm', 'GET', self::RECEPTION)['status']);
+    }
 }

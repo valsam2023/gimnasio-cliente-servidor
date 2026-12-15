@@ -32,6 +32,20 @@ class Router
             ],
             'dashboard' => ['class' => 'DashboardController', 'actions' => ['index' => [self::GET, null]]],
             'member' => ['class' => 'MemberController', 'actions' => $crud],
+            'locker' => [
+                'class' => 'LockerController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                    'edit' => [self::GET, null],
+                    'update' => [self::POST, null],
+                    'assignForm' => [self::GET, null],
+                    'assign' => [self::POST, null],
+                    'release' => [self::POST, null],
+                    'history' => [self::GET, null],
+                ],
+            ],
             'service' => [
                 'class' => 'ServiceController',
                 'actions' => [
