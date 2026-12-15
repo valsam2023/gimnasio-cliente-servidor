@@ -7,7 +7,7 @@ JAR="$(mktemp)"; trap 'rm -f "$JAR"' EXIT
 code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 fail() { echo "FALLO: $*" >&2; exit 1; }
 
-[ "$(code "$BASE/index.php?controller=member&action=index")" = 302 ] || fail "anónimo debe redirigir (302)"
+[ "$(code "$BASE/index.php?controller=dashboard&action=index")" = 302 ] || fail "anónimo debe redirigir (302)"
 [ "$(code "$BASE/index.php?controller=nope&action=index")" = 404 ] || fail "controlador desconocido 404"
 [ "$(code -b "$JAR" "$BASE/index.php?controller=auth&action=authenticate")" = 405 ] || fail "login por GET 405"
 
@@ -16,7 +16,9 @@ TOKEN=$(curl -s -c "$JAR" -b "$JAR" "$BASE/index.php?controller=auth&action=logi
 [ "$(code -c "$JAR" -b "$JAR" -d "username=$USER_&password=$PASS" "$BASE/index.php?controller=auth&action=authenticate")" = 419 ] || fail "POST sin CSRF debe dar 419"
 [ "$(code -c "$JAR" -b "$JAR" --data-urlencode "username=$USER_" --data-urlencode "password=mala" -d "_csrf=$TOKEN" "$BASE/index.php?controller=auth&action=authenticate")" = 401 ] || fail "clave mala 401"
 [ "$(code -c "$JAR" -b "$JAR" --data-urlencode "username=$USER_" --data-urlencode "password=$PASS" -d "_csrf=$TOKEN" "$BASE/index.php?controller=auth&action=authenticate")" = 302 ] || fail "login válido 302"
-[ "$(code -b "$JAR" "$BASE/index.php?controller=member&action=index")" = 200 ] || fail "miembros 200 autenticado"
+[ "$(code -b "$JAR" "$BASE/index.php?controller=dashboard&action=index")" = 200 ] || fail "miembros 200 autenticado"
 [ "$(code -b "$JAR" "$BASE/index.php?controller=instructor&action=index")" = 200 ] || fail "instructores 200"
 [ "$(code -b "$JAR" "$BASE/index.php?controller=member&action=delete&id=1")" = 405 ] || fail "borrar por GET 405"
+[ "$(code -b "$JAR" "$BASE/index.php?controller=service&action=index")" = 200 ] || fail "servicios 200"
+[ "$(code -b "$JAR" "$BASE/index.php?controller=service&action=toggle")" = 405 ] || fail "toggle por GET 405"
 echo "OK: smoke HTTP superado"

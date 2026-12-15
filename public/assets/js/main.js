@@ -10,6 +10,19 @@
 
 // CLIENTE: Mejora la experiencia al seleccionar tipo de membresía
 document.addEventListener('DOMContentLoaded', function() {
+    // Menú móvil y selector de tema
+    var menuBtn = document.querySelector('.menu-btn');
+    if (menuBtn) {
+        menuBtn.addEventListener('click', function() {
+            var open = document.body.classList.toggle('nav-open');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    }
+    var themeBtn = document.querySelector('.theme-btn');
+    if (themeBtn && window.robleTheme) {
+        themeBtn.addEventListener('click', function() { window.robleTheme.cycle(); });
+    }
+
     const membershipTypeSelect = document.getElementById('membership_type_id');
     const amountInput = document.getElementById('amount');
     

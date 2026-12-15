@@ -1,0 +1,10 @@
+# Estado de ejecución
+| Spec | Rama | PR | Estado |
+|---|---|---|---|
+| 001 | feature/spec-001-foundation | #1 | integrada (squash 8696fa8), CI verde |
+| 002 | feature/spec-002-services | (en curso) | implementada, en revisión de CI |
+| 003–007 | — | — | pendientes |
+
+Verificación local: `docker compose run --rm -e DB_HOST=db web sh -c "composer dump-autoload -q; vendor/bin/phpcs; vendor/bin/phpstan analyse; vendor/bin/phpunit"`.
+`gh` debe usar `valsam2023/gimnasio-cliente-servidor` (`gh repo set-default`); por defecto apuntaba al repo del profesor.
+Pendiente transversal: dos nodos (cliente/servidor), seeder demo, foto del hero, video (lo graba la estudiante).

@@ -30,7 +30,19 @@ class Router
                     'logout' => [self::POST, null],
                 ],
             ],
+            'dashboard' => ['class' => 'DashboardController', 'actions' => ['index' => [self::GET, null]]],
             'member' => ['class' => 'MemberController', 'actions' => $crud],
+            'service' => [
+                'class' => 'ServiceController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                    'edit' => [self::GET, null],
+                    'update' => [self::POST, null],
+                    'toggle' => [self::POST, null],
+                ],
+            ],
             'instructor' => ['class' => 'InstructorController', 'actions' => $crud],
             'class' => ['class' => 'ClassController', 'actions' => $crud],
             'payment' => [
