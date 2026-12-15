@@ -13,17 +13,17 @@
     <a class="btn btn-secondary" href="/index.php?controller=access&amp;action=history">Historial</a>
 </form>
 <?php if ($q !== '') : ?>
-<div class="table-wrap"><table class="table">
+<div class="table-wrap"><table class="table table-stack">
     <thead><tr><th>Miembro</th><th>Estado</th><th>Membresía</th><th>Acción</th></tr></thead>
     <tbody>
     <?php if (empty($results)) : ?><tr><td colspan="4" class="empty">Sin coincidencias para «<?php echo e($q); ?>».</td></tr><?php endif; ?>
     <?php foreach ($results as $m) :
         $valid = $m['status'] === 'active' && $m['expires_on'] && $m['expires_on'] >= date('Y-m-d'); ?>
-        <tr><td><strong><?php echo e($m['name']); ?></strong><br><span class="hint">#<?php echo (int) $m['id']; ?> · <?php echo e($m['email']); ?></span></td>
-            <td><?php echo e(['active' => 'Activo', 'inactive' => 'Inactivo', 'suspended' => 'Suspendido'][$m['status']] ?? $m['status']); ?></td>
-            <td><span class="badge badge-<?php echo $valid ? 'success' : 'danger'; ?>">
+        <tr><td data-label="Miembro"><strong><?php echo e($m['name']); ?></strong><br><span class="hint">#<?php echo (int) $m['id']; ?> · <?php echo e($m['email']); ?></span></td>
+            <td data-label="Estado"><?php echo e(['active' => 'Activo', 'inactive' => 'Inactivo', 'suspended' => 'Suspendido'][$m['status']] ?? $m['status']); ?></td>
+            <td data-label="Membresía"><span class="badge badge-<?php echo $valid ? 'success' : 'danger'; ?>">
                 <?php echo $m['expires_on'] ? ($valid ? 'Vigente hasta ' : 'Vencida el ') . e($m['expires_on']) : 'Sin pagos'; ?></span></td>
-            <td class="actions-cell">
+            <td class="actions-cell" data-label="Acción">
                 <form method="POST" action="/index.php?controller=access&amp;action=<?php echo $m['inside'] ? 'checkOut' : 'checkIn'; ?>" class="inline-form">
                     <?php echo Csrf::field(); ?><input type="hidden" name="member_id" value="<?php echo (int) $m['id']; ?>">
                     <button type="submit" class="btn btn-sm <?php echo $m['inside'] ? 'btn-secondary' : 'btn-primary'; ?>"><?php echo $m['inside'] ? 'Registrar salida' : 'Registrar ingreso'; ?></button>

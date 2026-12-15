@@ -30,6 +30,7 @@ class Router
                     'logout' => [self::POST, null],
                 ],
             ],
+            'home' => ['class' => 'HomeController', 'public' => true, 'actions' => ['index' => [self::GET, null]]],
             'dashboard' => ['class' => 'DashboardController', 'actions' => ['index' => [self::GET, null]]],
             'member' => ['class' => 'MemberController', 'actions' => $crud],
             'locker' => [

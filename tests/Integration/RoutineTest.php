@@ -22,14 +22,15 @@ class RoutineTest extends DatabaseTestCase
     private function exercise(string $name, bool $active = true): int
     {
         return $this->exercises->create([
-            'name' => $name, 'description' => '', 'muscle_group' => 'Pecho', 'level' => 'beginner', 'active' => $active ? '1' : '',
+            'name' => 'Test ' . $name, 'description' => '', 'muscle_group' => 'Pecho',
+            'level' => 'beginner', 'active' => $active ? '1' : '',
         ]);
     }
 
     private function routine(string $name = 'Fuerza A'): int
     {
         return $this->routines->create([
-            'name' => $name, 'description' => '', 'level' => 'beginner', 'instructor_id' => '', 'status' => 'active',
+            'name' => 'Test ' . $name, 'description' => '', 'level' => 'beginner', 'instructor_id' => '', 'status' => 'active',
         ]);
     }
 
@@ -56,7 +57,7 @@ class RoutineTest extends DatabaseTestCase
         $this->routines->addExercise($r, $this->row($b, 3));
         $plan = $this->routines->plan($r);
         $this->assertCount(2, $plan[1]);
-        $this->assertSame('Press banca', $plan[1][0]['name']);
+        $this->assertSame('Test Press banca', $plan[1][0]['name']);
         $this->assertCount(1, $plan[3]);
         $this->assertSame([], $plan[2]);
     }

@@ -10,6 +10,8 @@
     <file>bootstrap.php</file>
     <file>public/index.php</file>
     <exclude-pattern>*/vendor/*</exclude-pattern>
+    <!-- Seeder de datos demo: listas de datos extensas, no código de aplicación. -->
+    <exclude-pattern>bin/seed-demo.php</exclude-pattern>
     <rule ref="PSR12"/>
     <!-- El proyecto usa clases globales (sin namespaces) por diseño del taller. -->
     <rule ref="PSR1.Classes.ClassDeclaration.MissingNamespace"><severity>0</severity></rule>
