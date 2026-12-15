@@ -14,6 +14,8 @@ class Dashboard extends Model
                 "SELECT COALESCE(SUM(amount), 0) FROM payments WHERE date_trunc('month', payment_date) = date_trunc('month', CURRENT_DATE)"
             ),
             'services_active' => (int) $q('SELECT COUNT(*) FROM services WHERE active = TRUE'),
+            'lockers_occupied' => (int) $q("SELECT COUNT(*) FROM lockers WHERE status = 'occupied'"),
+            'lockers_total' => (int) $q('SELECT COUNT(*) FROM lockers'),
             'classes' => (int) $q('SELECT COUNT(*) FROM classes'),
         ];
         $stats['revenue_series'] = $this->db->query(

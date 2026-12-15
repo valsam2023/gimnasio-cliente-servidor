@@ -175,3 +175,22 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; }
 @media (min-width: 901px) { .menu-btn { display: none; } }
 @media (max-width: 600px) { h2 { font-size: 1.45rem; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Casilleros */
+.legend { list-style: none; display: flex; gap: 1rem; flex-wrap: wrap; padding: 0; margin: 0 0 1rem; font-size: .85rem; color: var(--muted); }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; border: 2px solid var(--c); background: var(--c); }
+.dot.st-available { --c: var(--ok); }
+.dot.st-occupied { --c: var(--copper); }
+.dot.st-maintenance { --c: var(--warn); background: transparent; }
+.dot.st-out_of_service { --c: var(--muted); background: repeating-linear-gradient(45deg, var(--muted) 0 3px, transparent 3px 6px); }
+.locker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .75rem; }
+.locker { display: flex; flex-direction: column; gap: .2rem; padding: .8rem; border-radius: 12px; background: var(--surface); border: 2px solid var(--c, var(--line)); box-shadow: var(--shadow); }
+.locker strong { font: 700 1.25rem Georgia, serif; }
+.locker.st-available { --c: var(--ok); }
+.locker.st-occupied { --c: var(--copper); }
+.locker.st-maintenance { --c: var(--warn); border-style: dashed; }
+.locker.st-out_of_service { --c: var(--muted); border-style: dotted; opacity: .8; }
+.locker-state { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--c); }
+.locker-zone, .locker-member { font-size: .85rem; color: var(--muted); }
+.locker-member { color: var(--ink); font-weight: 600; }
+.locker-actions { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .5rem; }
