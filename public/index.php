@@ -1,80 +1,43 @@
 <?php
+
 /**
- * Punto de Entrada Principal - Router
- * 
- * Este archivo actúa como el SERVIDOR que recibe todas las peticiones HTTP del CLIENTE.
- * 
- * Flujo Cliente-Servidor:
- * 1. CLIENTE (navegador) → Envía petición HTTP a este archivo
- * 2. SERVIDOR (este archivo) → Interpreta la URL y delega al controlador apropiado
- * 3. CONTROLADOR → Procesa la petición, accede al MODELO
- * 4. MODELO → Consulta/actualiza la base de datos
- * 5. CONTROLADOR → Genera respuesta HTML usando la VISTA
- * 6. SERVIDOR → Envía respuesta HTML al CLIENTE
- * 7. CLIENTE → Renderiza la respuesta en el navegador
+ * Punto de entrada (SERVIDOR). Flujo: petición HTTP -> Router (lista blanca)
+ * -> Controlador -> Modelo (PDO/PostgreSQL) -> Vista -> respuesta HTTP.
  */
 
-// Configuración de rutas base
-define('BASE_PATH', dirname(__DIR__));
-define('PUBLIC_PATH', __DIR__);
+require dirname(__DIR__) . '/bootstrap.php';
 
-// Autocarga de clases
-spl_autoload_register(function ($class) {
-    $paths = [
-        BASE_PATH . '/models/' . $class . '.php',
-        BASE_PATH . '/controllers/' . $class . '.php',
-        BASE_PATH . '/config/' . $class . '.php'
-    ];
-    
-    foreach ($paths as $path) {
-        if (file_exists($path)) {
-            require_once $path;
-            break;
-        }
+Env::load();
+Auth::startSession();
+
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$controller = is_string($_GET['controller'] ?? null) ? $_GET['controller'] : 'member';
+$action = is_string($_GET['action'] ?? null) ? $_GET['action'] : 'index';
+
+$result = Router::resolve($controller, $action, $method, Auth::user());
+
+if ($result['status'] === 302) {
+    header('Location: ' . $result['redirect']);
+    exit;
+}
+if ($result['status'] !== 200) {
+    http_response_code($result['status']);
+    if (isset($result['allow'])) {
+        header('Allow: ' . $result['allow']);
     }
-});
-
-// SERVIDOR: Obtiene parámetros de la petición HTTP del CLIENTE
-$controllerName = $_GET['controller'] ?? 'member';
-$action = $_GET['action'] ?? 'index';
-
-// SERVIDOR: Mapea nombres de controladores a clases
-$controllers = [
-    'member' => 'MemberController',
-    'class' => 'ClassController',
-    'payment' => 'PaymentController'
-];
-
-// SERVIDOR: Valida que el controlador existe
-if (!isset($controllers[$controllerName])) {
-    die('Controlador no encontrado');
+    $messages = [404 => 'Página no encontrada.', 403 => 'No tienes permiso para esta acción.', 405 => 'Método no permitido.'];
+    $message = $messages[$result['status']] ?? 'Solicitud no válida.';
+    require BASE_PATH . '/views/layouts/error.php';
+    exit;
 }
 
-$controllerClass = $controllers[$controllerName];
-
-// SERVIDOR: Valida que la clase del controlador existe
-if (!class_exists($controllerClass)) {
-    die('Clase del controlador no encontrada: ' . $controllerClass);
-}
-
-// SERVIDOR: Crea instancia del controlador y ejecuta la acción
 try {
-    $controller = new $controllerClass();
-    
-    // SERVIDOR: Valida que el método existe
-    if (!method_exists($controller, $action)) {
-        die('Acción no encontrada: ' . $action);
-    }
-    
-    // SERVIDOR: Ejecuta la acción del controlador
-    // La acción puede:
-    // - Acceder a modelos (base de datos)
-    // - Generar vistas (HTML para el CLIENTE)
-    // - Redirigir al CLIENTE a otra página
-    $controller->$action();
-    
-} catch (Exception $e) {
-    // SERVIDOR: Maneja errores y envía respuesta al CLIENTE
-    die('Error del servidor: ' . $e->getMessage());
+    // La clase proviene de la lista blanca de Router::routes(), nunca directamente de la petición.
+    $instance = new $result['class'](); // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
+    $instance->{$result['action']}();
+} catch (Throwable $e) {
+    error_log('Error del servidor: ' . $e->getMessage() . ' en ' . $e->getFile() . ':' . $e->getLine());
+    http_response_code(500);
+    $message = 'Ocurrió un error interno. Inténtalo de nuevo más tarde.';
+    require BASE_PATH . '/views/layouts/error.php';
 }
-

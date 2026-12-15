@@ -1,27 +1,29 @@
 <?php
+
 /**
  * Modelo de Pago
- * 
+ *
  * Este modelo representa la capa de acceso a datos para los pagos.
  * Se ejecuta en el SERVIDOR y se comunica con la base de datos.
  */
 
-require_once __DIR__ . '/../config/database.php';
-
-class Payment {
+class Payment
+{
     private $db;
-    
-    public function __construct() {
+
+    public function __construct()
+    {
         $database = Database::getInstance();
         $this->db = $database->getConnection();
     }
-    
+
     /**
      * Obtiene todos los pagos desde el SERVIDOR de base de datos
-     * 
+     *
      * @return array Lista de pagos con información de miembros y tipos de membresía
      */
-    public function getAll() {
+    public function getAll()
+    {
         $sql = "SELECT p.*, m.name as member_name, m.email as member_email,
                        mt.name as membership_type_name, mt.price as membership_price
                 FROM payments p
@@ -31,14 +33,15 @@ class Payment {
         $stmt = $this->db->query($sql);
         return $stmt->fetchAll();
     }
-    
+
     /**
      * Obtiene un pago por ID desde el SERVIDOR
-     * 
+     *
      * @param int $id ID del pago
      * @return array|false Datos del pago o false si no existe
      */
-    public function getById($id) {
+    public function getById($id)
+    {
         $sql = "SELECT p.*, m.name as member_name, m.email as member_email,
                        mt.name as membership_type_name
                 FROM payments p
@@ -49,14 +52,15 @@ class Payment {
         $stmt->execute(['id' => $id]);
         return $stmt->fetch();
     }
-    
+
     /**
      * Obtiene todos los pagos de un miembro específico desde el SERVIDOR
-     * 
+     *
      * @param int $memberId ID del miembro
      * @return array Lista de pagos del miembro
      */
-    public function getByMemberId($memberId) {
+    public function getByMemberId($memberId)
+    {
         $sql = "SELECT p.*, mt.name as membership_type_name, mt.price as membership_price
                 FROM payments p
                 INNER JOIN membership_types mt ON p.membership_type_id = mt.id
@@ -66,14 +70,15 @@ class Payment {
         $stmt->execute(['member_id' => $memberId]);
         return $stmt->fetchAll();
     }
-    
+
     /**
      * Crea un nuevo pago en el SERVIDOR de base de datos
-     * 
+     *
      * @param array $data Datos del pago
      * @return int ID del pago creado
      */
-    public function create($data) {
+    public function create($data)
+    {
         $sql = "INSERT INTO payments (member_id, membership_type_id, amount, payment_date, payment_method, notes) 
                 VALUES (:member_id, :membership_type_id, :amount, :payment_date, :payment_method, :notes)";
         $stmt = $this->db->prepare($sql);
@@ -87,15 +92,15 @@ class Payment {
         ]);
         return $this->db->lastInsertId();
     }
-    
+
     /**
      * Obtiene todos los tipos de membresía desde el SERVIDOR
-     * 
+     *
      * @return array Lista de tipos de membresía
      */
-    public function getMembershipTypes() {
+    public function getMembershipTypes()
+    {
         $stmt = $this->db->query("SELECT * FROM membership_types ORDER BY price ASC");
         return $stmt->fetchAll();
     }
 }
-

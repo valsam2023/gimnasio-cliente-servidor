@@ -12,6 +12,7 @@ require_once __DIR__ . '/../layouts/header.php';
 
 <!-- CLIENTE: Formulario que envía datos al SERVIDOR mediante POST -->
 <form method="POST" action="/index.php?controller=member&action=store" class="form">
+    <?php echo Csrf::field(); ?>
     <div class="form-group">
         <label for="name">Nombre *</label>
         <input type="text" id="name" name="name" required 

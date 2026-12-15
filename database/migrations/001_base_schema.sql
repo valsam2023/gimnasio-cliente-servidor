@@ -1,4 +1,4 @@
--- Script de creación de base de datos para el sistema de Gimnasio
+-- Migración 001: esquema base (miembros, clases, membresías, pagos)
 -- Este script crea las tablas en el SERVIDOR de base de datos PostgreSQL
 
 -- Crear base de datos (ejecutar como superusuario)
@@ -55,17 +55,3 @@ INSERT INTO membership_types (name, price, duration_days, description) VALUES
     ('Trimestral', 135.00, 90, 'Membresía trimestral con descuento'),
     ('Anual', 500.00, 365, 'Membresía anual con máximo descuento')
 ON CONFLICT (name) DO NOTHING;
-
--- Insertar datos de ejemplo
-INSERT INTO members (name, email, phone, registration_date) VALUES
-    ('Juan Pérez', 'juan.perez@email.com', '0987654321', '2024-01-15'),
-    ('María García', 'maria.garcia@email.com', '0987654322', '2024-02-20'),
-    ('Carlos López', 'carlos.lopez@email.com', '0987654323', '2024-03-10')
-ON CONFLICT (email) DO NOTHING;
-
-INSERT INTO classes (name, instructor, schedule_time, schedule_days, capacity, description) VALUES
-    ('Yoga Matutino', 'Ana Martínez', '08:00:00', 'Lunes, Miércoles, Viernes', 20, 'Clase de yoga para principiantes'),
-    ('CrossFit', 'Pedro Rodríguez', '18:00:00', 'Martes, Jueves, Sábado', 15, 'Entrenamiento de alta intensidad'),
-    ('Pilates', 'Laura Sánchez', '10:00:00', 'Lunes, Miércoles, Viernes', 18, 'Clase de pilates para fortalecimiento')
-ON CONFLICT DO NOTHING;
-

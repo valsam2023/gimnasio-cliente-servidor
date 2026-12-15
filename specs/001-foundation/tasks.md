@@ -1,0 +1,11 @@
+# Tareas SPEC 001 (todas verificadas localmente en contenedor)
+- [x] Auditar repo y registrar defectos
+- [x] Renombrar archivos, composer/autoload, `.env.example`, `.gitignore`, `.gitattributes`
+- [x] Core: Env, Database, Auth, Csrf, Router, Controller
+- [x] Migraciones + `bin/migrate.php` + `bin/create-user.php`
+- [x] Login/logout, CSRF en formularios, borrado por POST
+- [x] Módulo Instructores (tabla, vistas, ruta)
+- [x] Pruebas: Router, CSRF, esquema, modelos, smoke HTTP
+- [x] Workflows reescritos
+- [x] Docs, tokens ROBLE
+- [ ] Verificar resultado de GitHub Actions en el PR

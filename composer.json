@@ -1,38 +1,35 @@
 {
-    "name": "gimnasio/cliente-servidor-mvc",
-    "description": "Sistema de Gestión de Gimnasio - Arquitectura Cliente-Servidor con MVC",
+    "name": "valsam2023/roble-gimnasio",
+    "description": "ROBLE - Sistema de Gestión de Gimnasio (Cliente-Servidor, PHP MVC, PostgreSQL)",
     "type": "project",
     "license": "MIT",
-    "authors": [
-        {
-            "name": "Estudiante",
-            "email": "estudiante@example.com"
-        }
-    ],
     "require": {
-        "php": ">=7.4",
+        "php": ">=8.1",
         "ext-pdo": "*",
         "ext-pdo_pgsql": "*"
     },
     "require-dev": {
-        "squizlabs/php_codesniffer": "^3.7",
-        "phpstan/phpstan": "^1.10",
-        "phpunit/phpunit": "^9.5"
+        "phpstan/phpstan": "^1.12",
+        "phpunit/phpunit": "^10.5",
+        "squizlabs/php_codesniffer": "^3.10"
     },
     "autoload": {
+        "classmap": ["core/", "config/", "models/", "controllers/"],
+        "files": ["core/helpers.php"]
+    },
+    "autoload-dev": {
         "psr-4": {
-            "App\\": "src/"
+            "Tests\\": "tests/"
         }
     },
     "scripts": {
         "test": "phpunit",
-        "lint": "phpcs --standard=PSR12 --extensions=php config/ models/ controllers/",
-        "analyse": "phpstan analyse --level=5 config/ models/ controllers/",
-        "security": "composer audit"
+        "lint": "phpcs",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "migrate": "php bin/migrate.php"
     },
     "config": {
         "optimize-autoloader": true,
         "sort-packages": true
     }
 }
-

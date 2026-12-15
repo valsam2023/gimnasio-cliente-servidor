@@ -1,12 +1,11 @@
 parameters:
     level: 5
     paths:
+        - core
         - config
         - models
         - controllers
+        - bin
+        - bootstrap.php
     excludePaths:
-        - */vendor/*
-    checkMissingIterableValueType: false
-    checkGenericClassInNonGenericObjectType: false
-
- 
+        - vendor
