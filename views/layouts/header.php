@@ -47,6 +47,12 @@ $pageTitle = $pageTitle ?? 'ROBLE';
         </nav>
     <?php endif; ?>
     <main class="main" id="main">
+        <?php if (!empty($_SESSION['flash'])) : ?>
+            <div class="alert alert-<?php echo $_SESSION['flash']['type'] === 'success' ? 'success' : 'error'; ?>" role="alert">
+                <?php echo e($_SESSION['flash']['message']); ?>
+            </div>
+            <?php unset($_SESSION['flash']); ?>
+        <?php endif; ?>
         <?php if (isset($_GET['success'])) : ?>
             <div class="alert alert-success" role="status">
                 <?php

@@ -87,6 +87,15 @@ class Router
                     'finish' => [self::POST, null],
                 ],
             ],
+            'access' => [
+                'class' => 'AccessController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'checkIn' => [self::POST, null],
+                    'checkOut' => [self::POST, null],
+                    'history' => [self::GET, null],
+                ],
+            ],
             'service' => [
                 'class' => 'ServiceController',
                 'actions' => [

@@ -15,6 +15,8 @@ foreach ($stats['revenue_series'] as $r) {
         <div class="sub">Disponibles para los miembros</div></div>
     <div class="card"><div class="label">Casilleros ocupados</div><div class="value"><?php echo (int) $stats['lockers_occupied']; ?></div>
         <div class="sub">de <?php echo (int) $stats['lockers_total']; ?> casilleros</div></div>
+    <div class="card"><div class="label">Accesos de hoy</div><div class="value"><?php echo (int) $stats['access_today']; ?></div>
+        <div class="sub"><?php echo (int) $stats['inside_now']; ?> dentro ahora</div></div>
     <div class="card"><div class="label">Clases</div><div class="value"><?php echo (int) $stats['classes']; ?></div>
         <div class="sub">En la programación</div></div>
 </div>
