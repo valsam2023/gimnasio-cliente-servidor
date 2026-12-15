@@ -72,6 +72,21 @@ class Router
                     'finish' => [self::POST, null],
                 ],
             ],
+            'nutrition' => [
+                'class' => 'NutritionController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                    'edit' => [self::GET, null],
+                    'update' => [self::POST, null],
+                    'show' => [self::GET, null],
+                    'addMeal' => [self::POST, null],
+                    'removeMeal' => [self::POST, null],
+                    'assign' => [self::POST, null],
+                    'finish' => [self::POST, null],
+                ],
+            ],
             'service' => [
                 'class' => 'ServiceController',
                 'actions' => [
