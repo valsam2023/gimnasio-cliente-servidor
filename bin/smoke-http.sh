@@ -22,4 +22,7 @@ TOKEN=$(curl -s -c "$JAR" -b "$JAR" "$BASE/index.php?controller=auth&action=logi
 [ "$(code -b "$JAR" "$BASE/index.php?controller=service&action=index")" = 200 ] || fail "servicios 200"
 [ "$(code -b "$JAR" "$BASE/index.php?controller=service&action=toggle")" = 405 ] || fail "toggle por GET 405"
 [ "$(code -b "$JAR" "$BASE/index.php?controller=locker&action=index")" = 200 ] || fail "casilleros 200"
+for c in routine exercise; do
+    [ "$(code -b "$JAR" "$BASE/index.php?controller=$c&action=index")" = 200 ] || fail "$c 200"
+done
 echo "OK: smoke HTTP superado"

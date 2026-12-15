@@ -3,8 +3,9 @@
 |---|---|---|---|
 | 001 | feature/spec-001-foundation | #1 | integrada (squash 8696fa8), CI verde |
 | 002 | feature/spec-002-services | #2 | integrada (squash 2245030), CI verde |
-| 003 | feature/spec-003-lockers | (en curso) | implementada, en CI |
-| 004–007 | — | — | pendientes |
+| 003 | feature/spec-003-lockers | #3 | integrada (squash e2d2f85), CI verde |
+| 004 | feature/spec-004-routines | (en curso) | implementada, en CI |
+| 005–007 | — | — | pendientes |
 
 Verificación local: `docker compose run --rm -e DB_HOST=db web sh -c "composer dump-autoload -q; vendor/bin/phpcs; vendor/bin/phpstan analyse; vendor/bin/phpunit"`.
 `gh` debe usar `valsam2023/gimnasio-cliente-servidor` (`gh repo set-default`); por defecto apuntaba al repo del profesor.

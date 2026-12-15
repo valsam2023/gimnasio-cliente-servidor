@@ -46,6 +46,32 @@ class Router
                     'history' => [self::GET, null],
                 ],
             ],
+            'exercise' => [
+                'class' => 'ExerciseController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                    'edit' => [self::GET, null],
+                    'update' => [self::POST, null],
+                    'toggle' => [self::POST, null],
+                ],
+            ],
+            'routine' => [
+                'class' => 'RoutineController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                    'edit' => [self::GET, null],
+                    'update' => [self::POST, null],
+                    'show' => [self::GET, null],
+                    'addExercise' => [self::POST, null],
+                    'removeExercise' => [self::POST, null],
+                    'assign' => [self::POST, null],
+                    'finish' => [self::POST, null],
+                ],
+            ],
             'service' => [
                 'class' => 'ServiceController',
                 'actions' => [
