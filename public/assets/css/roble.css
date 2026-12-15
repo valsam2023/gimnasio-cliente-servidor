@@ -194,3 +194,10 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; }
 .locker-zone, .locker-member { font-size: .85rem; color: var(--muted); }
 .locker-member { color: var(--ink); font-weight: 600; }
 .locker-actions { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .5rem; }
+
+/* Plan semanal (rutinas y alimentación) */
+.week { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: .6rem; overflow-x: auto; padding-bottom: .4rem; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .7rem; min-width: 150px; }
+.day h3 { margin: 0 0 .5rem; font-size: .95rem; color: var(--copper-text); text-transform: uppercase; letter-spacing: .08em; font-family: inherit; }
+.ex { display: flex; flex-direction: column; gap: .15rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .week { grid-template-columns: 1fr; } }
