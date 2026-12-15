@@ -11,6 +11,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <h2>Registrar Nuevo Pago</h2>
 
 <form method="POST" action="/index.php?controller=payment&action=store" class="form">
+    <?php echo Csrf::field(); ?>
     <div class="form-group">
         <label for="member_id">Miembro *</label>
         <select id="member_id" name="member_id" required 

@@ -1,39 +1,29 @@
-# Archivos de configuración con datos sensibles
-#config/database.php
+# Secretos y entorno
+.env
+.env.*
+!.env.example
 
-# Composer
+# Composer (composer.lock SÍ se versiona)
 /vendor/
-composer.lock
 
-# PHPUnit
-phpunit.xml
+# PHPUnit / PHPStan
 .phpunit.result.cache
-
-# PHPStan
+.phpunit.cache/
 .phpstan/
 
-# Build artifacts
+# Artefactos de build
 deploy/
 deploy.tar.gz
 build-report.md
 security-report.md
 security-audit.json
 
-# Archivos del sistema operativo
+# SO e IDE
 .DS_Store
 Thumbs.db
-
-# Archivos de IDE
 .idea/
 .vscode/
 *.swp
-*.swo
 *~
-
-# Logs
 *.log
-
-# Archivos temporales
 *.tmp
-*.temp
-

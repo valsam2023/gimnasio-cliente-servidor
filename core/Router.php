@@ -1,0 +1,72 @@
+<?php
+
+/**
+ * Router con lista blanca de controladores y acciones.
+ * resolve() es una función pura: decide qué ejecutar (o qué código HTTP devolver).
+ */
+class Router
+{
+    /** Acciones: nombre => [método HTTP, rol exigido|null, requiere sesión]. */
+    private const GET = 'GET';
+    private const POST = 'POST';
+
+    public static function routes(): array
+    {
+        $crud = [
+            'index' => [self::GET, null],
+            'create' => [self::GET, null],
+            'store' => [self::POST, null],
+            'edit' => [self::GET, null],
+            'update' => [self::POST, null],
+            'delete' => [self::POST, 'admin'],
+        ];
+        return [
+            'auth' => [
+                'class' => 'AuthController',
+                'public' => true,
+                'actions' => [
+                    'login' => [self::GET, null],
+                    'authenticate' => [self::POST, null],
+                    'logout' => [self::POST, null],
+                ],
+            ],
+            'member' => ['class' => 'MemberController', 'actions' => $crud],
+            'instructor' => ['class' => 'InstructorController', 'actions' => $crud],
+            'class' => ['class' => 'ClassController', 'actions' => $crud],
+            'payment' => [
+                'class' => 'PaymentController',
+                'actions' => [
+                    'index' => [self::GET, null],
+                    'create' => [self::GET, null],
+                    'store' => [self::POST, null],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @return array{status:int,class?:string,action?:string,redirect?:string}
+     */
+    public static function resolve(string $controller, string $action, string $method, ?array $user): array
+    {
+        $routes = self::routes();
+        if (!isset($routes[$controller])) {
+            return ['status' => 404];
+        }
+        $route = $routes[$controller];
+        if (!array_key_exists($action, $route['actions'])) {
+            return ['status' => 404];
+        }
+        [$httpMethod, $role] = $route['actions'][$action];
+        if ($method !== $httpMethod) {
+            return ['status' => 405, 'allow' => $httpMethod];
+        }
+        if (empty($route['public']) && $user === null) {
+            return ['status' => 302, 'redirect' => '/index.php?controller=auth&action=login'];
+        }
+        if ($role !== null && ($user['role'] ?? null) !== $role) {
+            return ['status' => 403];
+        }
+        return ['status' => 200, 'class' => $route['class'], 'action' => $action];
+    }
+}

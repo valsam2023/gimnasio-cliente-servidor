@@ -11,6 +11,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <h2>Nueva Clase</h2>
 
 <form method="POST" action="/index.php?controller=class&action=store" class="form">
+    <?php echo Csrf::field(); ?>
     <div class="form-group">
         <label for="name">Nombre de la Clase *</label>
         <input type="text" id="name" name="name" required 

@@ -1,83 +1,52 @@
-name: Security Scan
+name: Seguridad - ROBLE
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, 'feature/**']
   pull_request:
-    branches: [ main, develop ]
+    branches: [main]
   schedule:
-    # Ejecutar análisis de seguridad diariamente a las 2 AM UTC
+    # Análisis diario 02:00 UTC. En un PR solo corre la parte por evento push/pull_request.
     - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  security-analysis:
-    name: Deep Security Analysis
+  dependencies:
+    name: Auditoría de dependencias (Composer Audit)
     runs-on: ubuntu-latest
-    
     steps:
-      - name: Checkout código
-        uses: actions/checkout@v4
-      
-      - name: Configurar PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.1'
-          extensions: pdo, pdo_pgsql
-      
-      - name: Análisis de vulnerabilidades con Snyk
-        uses: snyk/actions/php@master
-        continue-on-error: true
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          args: --severity-threshold=high
-      
-      - name: Buscar secretos expuestos
-        uses: trufflesecurity/trufflehog@main
-        with:
-          path: ./
-          base: ${{ github.event.repository.default_branch }}
-          head: HEAD
-        continue-on-error: true
-      
-      - name: Análisis de dependencias
-        run: |
-          if [ -f composer.json ]; then
-            composer audit --format=json > security-audit.json || true
-            if [ -f security-audit.json ]; then
-              echo "📊 Resultados del análisis de seguridad:"
-              cat security-audit.json
-            fi
-          fi
-      
-      - name: Verificar configuración de seguridad
-        run: |
-          echo "🔒 Verificando configuración de seguridad..."
-          
-          # Verificar que no haya credenciales hardcodeadas
-          if grep -r "password.*=.*['\"].*['\"]" --include="*.php" config/ | grep -v "//\|#"; then
-            echo "⚠️ Posibles credenciales hardcodeadas encontradas"
-            exit 1
-          fi
-          
-          # Verificar uso de HTTPS en producción
-          echo "✅ Verificaciones de seguridad completadas"
-      
-      - name: Generar reporte de seguridad
-        run: |
-          echo "# Reporte de Seguridad" > security-report.md
-          echo "Fecha: $(date)" >> security-report.md
-          echo "" >> security-report.md
-          echo "## Verificaciones Realizadas" >> security-report.md
-          echo "- ✅ Análisis de vulnerabilidades" >> security-report.md
-          echo "- ✅ Búsqueda de secretos expuestos" >> security-report.md
-          echo "- ✅ Verificación de dependencias" >> security-report.md
-          echo "- ✅ Verificación de configuración" >> security-report.md
-          cat security-report.md
-      
-      - name: Upload security report
-        uses: actions/upload-artifact@v4
-        with:
-          name: security-report
-          path: security-report.md
+          php-version: '8.2'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist
+      - name: composer audit (falla ante vulnerabilidades)
+        run: composer audit
 
+  secrets:
+    name: Escaneo de secretos (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sast:
+    name: Análisis estático de seguridad (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install semgrep
+      - name: Semgrep (reglas PHP y auditoría de seguridad)
+        run: semgrep scan --config p/php --config p/security-audit --error --metrics=off --exclude vendor .

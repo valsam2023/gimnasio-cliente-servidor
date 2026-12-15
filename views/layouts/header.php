@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Gestión de Gimnasio</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -15,6 +16,13 @@
                 <a href="/index.php?controller=member&action=index" class="nav-link">Miembros</a>
                 <a href="/index.php?controller=class&action=index" class="nav-link">Clases</a>
                 <a href="/index.php?controller=payment&action=index" class="nav-link">Pagos</a>
+                <a href="/index.php?controller=instructor&action=index" class="nav-link">Instructores</a>
+                <?php if (Auth::user() !== null) : ?>
+                    <form method="POST" action="/index.php?controller=auth&amp;action=logout" class="inline-form">
+                        <?php echo Csrf::field(); ?>
+                        <button type="submit" class="nav-link nav-button">Salir (<?php echo e(Auth::user()['username']); ?>)</button>
+                    </form>
+                <?php endif; ?>
             </nav>
         </div>
     </header>
@@ -29,7 +37,7 @@
                     'updated' => 'Registro actualizado exitosamente',
                     'deleted' => 'Registro eliminado exitosamente'
                 ];
-                echo $messages[$_GET['success']] ?? 'Operación exitosa';
+                echo e($messages[$_GET['success']] ?? 'Operación exitosa');
                 ?>
             </div>
         <?php endif; ?>
@@ -41,7 +49,7 @@
                     'not_found' => 'Registro no encontrado',
                     'delete_failed' => 'Error al eliminar el registro'
                 ];
-                echo $messages[$_GET['error']] ?? 'Ha ocurrido un error';
+                echo e($messages[$_GET['error']] ?? 'Ha ocurrido un error');
                 ?>
             </div>
         <?php endif; ?>
